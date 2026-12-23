@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maxem energy solutions opdracht</title>
+    <link rel="stylesheet" href="global.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
+  </head>
+
+  <body>
+    <header>
+      <section class="container">
+        <h1>Maxem energy solutions</h1>
+        <h2>Junior Software Engineer - Assignment</h2>
+      </section>
+    </header>
+    <main>
+      <section class="container">
+        <section class="chart-container">
+          <h3>Data chart</h3>
+          <p>
+            <span>Highest grid import: <span>0 kW</span></span>
+            <span>0kWh exported</span>
+            <span>0 kWh less for the car then asked</span>
+          </p>
+
+          <div class="legend-info">
+            <span class="building">Building (Given)</span>
+            <span class="solar">Solar (Given)</span>
+            <span class="battery">Battery (Logic)</span>
+            <span class="charger">Charger (Logic)</span>
+            <span class="charger-demand">Charger demand (Given)</span>
+            <span class="grid">Grid (Sum)</span>
+          </div>
+
+          <canvas id="myChart" style="width: 100%"></canvas>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <section class="container">Door Tymo Smids</section>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const xValues = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+
+  new Chart("myChart", {
+    type: "line",
+    data: {
+      labels: xValues,
+      datasets: [
+        {
+          data: [860, 1140, 1060, 1060, 1070, 1110, 1330, 2210, 7830, 2478],
+          borderColor: "red",
+          fill: false,
+          pointRadius: 5,
+          tension: 0.4,
+        },
+        {
+          data: [1600, 1700, 1700, 1900, 2000, 2700, 4000, 5000, 6000, 7000],
+          borderColor: "green",
+          fill: false,
+          pointRadius: 5,
+          tension: 0.4,
+        },
+        {
+          data: [300, 700, 2000, 5000, 6000, 4000, 2000, 1000, 200, 100],
+          borderColor: "blue",
+          fill: false,
+          pointRadius: 5,
+          tension: 0.4,
+        },
+      ],
+    },
+    options: {
+      plugins: {
+        legend: { display: false },
+      },
+      scales: {
+        x: {
+          grid: {
+            display: false,
+          },
+        },
+      },
+    },
+  });
+</script>

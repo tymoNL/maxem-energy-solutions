@@ -1,0 +1,98 @@
+:root {
+  --maxem-color: #36c3fe;
+
+  --building-color: #ccc;
+  --solar-color: forestgreen;
+  --battery-color: navy;
+  --charger-color: coral;
+  --charger-demand-color: coral;
+  --grid-color: rgb(40, 180, 226);
+}
+
+body {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  height: 100dvh;
+
+  font-family: "Quicksand", sans-serif;
+  font-style: normal;
+  margin: 0;
+  padding: 0;
+}
+
+footer {
+    margin-top: 2em;
+    padding-block: 1em;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+}
+
+.chart-container {
+  border: 1px solid #ccc;
+  padding: 0 2em 2em 2em;
+  border-radius: 12px;
+}
+
+h1 {
+  color: var(--maxem-color);
+}
+
+.legend-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+}
+
+.building,
+.solar,
+.battery,
+.charger,
+.charger-demand,
+.grid {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+
+    &::before {
+        content: "";
+        width: 20px;
+        height: 3px;
+        border-width: 1px;
+    }
+}
+
+.building::before {
+    background-color: var(--building-color);
+    border-color: var(--building-color);
+}
+
+.solar::before {
+    background-color: var(--solar-color);
+    border-color: var(--solar-color);
+}
+
+.battery::before {
+    background-color: var(--battery-color);
+    border-color: var(--battery-color);
+}
+
+.charger::before {
+    background-color: var(--charger-color);
+    border-color: var(--charger-color);
+}
+
+.charger-demand::before {
+    background-color: transparent;
+    border-color: var(--charger-demand-color);
+    border-style: dashed;
+}
+
+.grid::before {
+    background-color: var(--grid-color);
+    border-color: var(--grid-color);
+}
